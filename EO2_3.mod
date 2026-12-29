@@ -5,9 +5,9 @@ param C {PATIENTS, PATIENTS} binary; # input matrix, 1 at (i,j) if i donor is a 
 set C2 = # we define cycles as tuples of length 2
 	setof {i in PATIENTS, j in PATIENTS: i < j and C[i,j] = 1 and C[j,i] = 1}
           (i,j);
-set C3 = # cycles of length 3
-	setof {i in PATIENTS, j in PATIENTS, k in PATIENTS:
-           i < j and j < k and
+set C3 =
+    setof {i in PATIENTS, j in PATIENTS, k in PATIENTS:
+           i < j and i < k and j != k and
            C[i,j] = 1 and C[j,k] = 1 and C[k,i] = 1}
           (i,j,k);
 
